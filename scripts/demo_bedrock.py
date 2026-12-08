@@ -4,7 +4,8 @@ Not part of the tests: it makes a real call and has a (small) cost.
 
 Before running it:
   1. `aws login` (temporary credentials; never access keys in the repository).
-  2. `.venv\\Scripts\\python -m pip install boto3` (only on the trainer's machine).
+  2. `.venv\\Scripts\\python -m pip install "boto3[crt]"` (only on the trainer's machine;
+     the [crt] extra is required to use the credentials of `aws login`).
 
 Usage (from the repository root):
   .venv\\Scripts\\python -m scripts.demo_bedrock docs\\specs\\H2.md
