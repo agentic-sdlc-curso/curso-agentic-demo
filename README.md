@@ -31,6 +31,18 @@ curl -X POST http://localhost:8000/requests -H "Content-Type: application/json" 
 - **Respuesta `201 Created`:** `id`, `title`, `description` (ya recortados), `status` (`"open"`) y `created_at` (fecha y hora ISO 8601 con zona horaria).
 - **Error `400 Bad Request`:** JSON malformado, campos ausentes, valores que no son texto, vacíos o fuera de los límites. Cuerpo: `{"error": "<mensaje>"}`.
 
+### `GET /requests` (H2 · listar solicitudes, con filtro por estado)
+Devuelve las solicitudes guardadas, de la más reciente a la más antigua por `created_at` (si coincide, primero la guardada más tarde).
+
+```powershell
+curl http://localhost:8000/requests
+curl "http://localhost:8000/requests?status=open"
+```
+
+- **Query opcional `status`:** exactamente `open`, `in_progress` o `closed` (minúsculas, sin espacios). Los parámetros desconocidos se ignoran.
+- **Respuesta `200 OK`:** array JSON de solicitudes (`id`, `title`, `description`, `status`, `created_at`); `[]` si no hay ninguna. Sin paginación.
+- **Error `400 Bad Request`:** `status` no válido, vacío, con mayúsculas o espacios, o repetido. Cuerpo: `{"error": "<mensaje>"}`.
+
 Más ejemplos en `docs/api.http`.
 
 ## Contenido
