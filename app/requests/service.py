@@ -3,7 +3,7 @@
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from app.requests.models import ServiceRequest, ServiceRequestCreate
+from app.requests.models import RequestStatus, ServiceRequest, ServiceRequestCreate
 from app.requests.repository import RequestRepository
 
 
@@ -17,3 +17,22 @@ def create_request(data: ServiceRequestCreate, repository: RequestRepository) ->
         created_at=datetime.now(UTC).isoformat(),
     )
     return repository.add(item)
+
+
+def list_requests(
+    repository: RequestRepository, status_filter: RequestStatus | None = None
+) -> list[ServiceRequest]:
+    """Return requests newest first, optionally only those with the given status.
+
+    Ties on created_at go to the request saved later.
+    """
+    saved_in_order = enumerate(repository.list_all())
+    matching = [
+        (index, item)
+        for index, item in saved_in_order
+        if status_filter is None or item.status == status_filter
+    ]
+    matching.sort(
+        key=lambda entry: (datetime.fromisoformat(entry[1].created_at), entry[0]), reverse=True
+    )
+    return [item for _, item in matching]

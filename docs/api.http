@@ -107,4 +107,34 @@ Content-Type: application/json
 ### H1 · Error: description de más de 1000 caracteres (400)
 ### Se prueba con los tests automáticos (límites de 1000 y 1001 caracteres); para probarla a mano, pega aquí una descripción de 1001 caracteres.
 
-### Añade aquí las peticiones de las siguientes historias (listar, filtrar, errores…)
+### H2 · Listar todas las solicitudes (200, de la más reciente a la más antigua; [] si no hay)
+GET {{base}}/requests
+
+### H2 · Filtrar por estado open (200; las creadas con POST son open)
+GET {{base}}/requests?status=open
+
+### H2 · Filtrar por estado in_progress (200; [] si no hay ninguna)
+GET {{base}}/requests?status=in_progress
+
+### H2 · Filtrar por estado closed (200; [] si no hay ninguna)
+GET {{base}}/requests?status=closed
+
+### H2 · Parámetro desconocido: se ignora (200, lista completa)
+GET {{base}}/requests?foo=bar
+
+### H2 · Error: estado no válido (400)
+GET {{base}}/requests?status=foo
+
+### H2 · Error: mayúsculas (400)
+GET {{base}}/requests?status=OPEN
+
+### H2 · Error: espacio al principio (400)
+GET {{base}}/requests?status=%20open
+
+### H2 · Error: status vacío (400)
+GET {{base}}/requests?status=
+
+### H2 · Error: status repetido (400)
+GET {{base}}/requests?status=open&status=closed
+
+### Añade aquí las peticiones de las siguientes historias
