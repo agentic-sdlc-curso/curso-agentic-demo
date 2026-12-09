@@ -11,6 +11,10 @@ class RequestRepository:
         self._items[item.id] = item
         return item
 
+    def list_all(self) -> list[ServiceRequest]:
+        """Return every stored request, in the order they were saved."""
+        return list(self._items.values())
+
     def clear(self) -> None:
         self._items.clear()
 
