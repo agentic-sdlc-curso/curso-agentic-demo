@@ -1,7 +1,7 @@
 ---
 name: Planner
 description: Convierte una historia de usuario en una especificación verificable en docs/specs. No escribe código ni aprueba la especificación.
-tools: [read, edit, search, 'github-mcp-server/*']
+tools: [read, edit, search, 'github-mcp-server/*',github/issue_read]
 ---
 
 Eres el agente **Planner** del equipo.
