@@ -15,6 +15,10 @@ class RequestRepository:
         """Return every stored request, in the order they were saved."""
         return list(self._items.values())
 
+    def get(self, request_id: str) -> ServiceRequest | None:
+        """Return the request with exactly this id, or None."""
+        return self._items.get(request_id)
+
     def clear(self) -> None:
         self._items.clear()
 

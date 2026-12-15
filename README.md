@@ -43,6 +43,17 @@ curl "http://localhost:8000/requests?status=open"
 - **Respuesta `200 OK`:** array JSON de solicitudes (`id`, `title`, `description`, `status`, `created_at`); `[]` si no hay ninguna. Sin paginación.
 - **Error `400 Bad Request`:** `status` no válido, vacío, con mayúsculas o espacios, o repetido. Cuerpo: `{"error": "<mensaje>"}`.
 
+### `GET /requests/{id}` (H3 · consultar una solicitud por id)
+Devuelve la solicitud guardada con ese `id`.
+
+```powershell
+curl http://localhost:8000/requests/<id>
+```
+
+- **Ruta `id`:** texto, comparado de forma exacta con el `id` guardado (sin normalizar mayúsculas ni recortar espacios). No se valida su formato. Los parámetros de query desconocidos se ignoran.
+- **Respuesta `200 OK`:** la solicitud (`id`, `title`, `description`, `status`, `created_at`), igual que la devuelve `POST /requests`.
+- **Error `404 Not Found`:** no existe ninguna solicitud con ese `id` (incluye ids mal formados, con otras mayúsculas o con espacios). Cuerpo: `{"error": "<mensaje>"}`.
+  
 Más ejemplos en `docs/api.http`.
 
 ## Contenido

@@ -137,4 +137,30 @@ GET {{base}}/requests?status=
 ### H2 · Error: status repetido (400)
 GET {{base}}/requests?status=open&status=closed
 
+### H3 · Crear una solicitud para consultarla (guarda su id)
+# @name h3crear
+POST {{base}}/requests
+Content-Type: application/json
+
+{ "title": "Monitor request", "description": "I need a second monitor." }
+
+### H3 · Consultar por id (200, igual que la respuesta del POST)
+GET {{base}}/requests/{{h3crear.response.body.id}}
+
+### H3 · Parámetro desconocido: se ignora (200)
+GET {{base}}/requests/{{h3crear.response.body.id}}?foo=bar
+
+### H3 · Error: uuid que no existe (404)
+GET {{base}}/requests/00000000-0000-4000-8000-000000000000
+
+### H3 · Error: id que no es un uuid (404, no 400)
+GET {{base}}/requests/abc
+
+### H3 · Error: espacio delante del id (404, no se recorta)
+GET {{base}}/requests/%20{{h3crear.response.body.id}}
+
+### H3 · Error: id en mayúsculas (404)
+### Copia el id de la primera petición en mayúsculas y pégalo aquí.
+GET {{base}}/requests/<ID-EN-MAYUSCULAS>
+
 ### Añade aquí las peticiones de las siguientes historias

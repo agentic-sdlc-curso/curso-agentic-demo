@@ -2,9 +2,9 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Query, Request, status
+from fastapi import APIRouter, Path, Query, Request, status
 
-from app.errors import AppError
+from app.errors import AppError, ErrorResponse
 from app.requests import service
 from app.requests.models import RequestStatus, ServiceRequest, ServiceRequestCreate
 from app.requests.repository import repository
@@ -32,3 +32,8 @@ def list_requests(
     if len(request.query_params.getlist("status")) > 1:
         raise AppError(status.HTTP_400_BAD_REQUEST, "status: must not be repeated")
     return service.list_requests(repository, status_filter)
+
+
+@router.get("/{id}", responses={404: {"model": ErrorResponse}})
+def get_request(id: Annotated[str, Path(description="Exact id of the request.")]) -> ServiceRequest:
+    return service.get_request(id, repository)
